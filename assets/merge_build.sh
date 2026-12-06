@@ -220,8 +220,7 @@ DOWNLOAD_APK() {
         echo "下载 APK..."
        python3 -m pip install --user gdown || exit 1
 export PATH="$HOME/.local/bin:$PATH"
-gdown --fuzzy --continue "${APK_URL}" -O "${APK_FILE}" || exit 1
-    fi
+gdown --continue --retries 3 "${APK_URL}" -O "${APK_FILE}" || exit 1
     echo "下载完成: ${APK_FILE}"
 }
 
