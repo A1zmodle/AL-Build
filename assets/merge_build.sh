@@ -218,9 +218,11 @@ DOWNLOAD_APK() {
         rm -f "${DOWNLOAD_DIR}/${GAME_BUNDLE_ID}.xapk"
     else
         echo "下载 APK..."
-       python3 -m pip install --user gdown || exit 1
-export PATH="$HOME/.local/bin:$PATH"
-gdown --continue --retries 3 "${APK_URL}" -O "${APK_FILE}" || exit 1
+        python3 -m pip install --user gdown || exit 1
+        export PATH="$HOME/.local/bin:$PATH"
+        gdown --continue --retries 3 "${APK_URL}" -O "${APK_FILE}" || exit 1
+    fi
+
     echo "下载完成: ${APK_FILE}"
 }
 
